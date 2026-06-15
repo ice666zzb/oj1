@@ -1,0 +1,743 @@
+/* ══════════════════════════════════════
+   墨韵待办 · 全部组件样式
+   ══════════════════════════════════════ */
+
+/* ── Planner 容器 ── */
+.planner {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── HeaderCard ── */
+.header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+  padding: 28px 32px 20px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.header-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg,
+    transparent 0%, var(--accent-vermillion) 20%, var(--accent-gold) 50%,
+    var(--accent-vermillion) 80%, transparent 100%
+  );
+  opacity: 0.6;
+}
+.header-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg,
+    transparent, var(--accent-gold), transparent
+  );
+  opacity: 0.3;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.header-title {
+  font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive;
+  font-size: 2.4em;
+  color: var(--text-primary);
+  letter-spacing: 6px;
+  line-height: 1.3;
+}
+
+.header-date {
+  font-family: 'Long Cang', 'Ma Shan Zheng', cursive;
+  font-size: 1.3em;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.header-quote {
+  margin-top: 12px;
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+  font-size: 1.2em;
+  color: var(--accent-gold);
+  padding: 8px 16px;
+  position: relative;
+  z-index: 1;
+}
+.header-quote::before {
+  content: '「';
+  color: var(--accent-vermillion);
+}
+.header-quote::after {
+  content: '」';
+  color: var(--accent-vermillion);
+}
+
+.header-mood-row {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-mood-label {
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ── MoodPicker ── */
+.mood-picker {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: all 0.25s;
+  opacity: 0.45;
+  font-family: inherit;
+}
+.mood-btn:hover {
+  border-color: var(--accent-gold);
+  opacity: 0.8;
+}
+.mood-btn.active {
+  opacity: 1;
+  border-color: var(--accent-vermillion);
+  background: rgba(194,58,43,0.12);
+  box-shadow: 0 0 12px rgba(194,58,43,0.2);
+}
+.mood-btn__char {
+  font-size: 1.4em;
+  line-height: 1.2;
+}
+.mood-btn__desc {
+  font-size: 0.65em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.mood-btn.active .mood-btn__desc {
+  color: var(--accent-gold);
+}
+
+/* ── StatsRow ── */
+.stats-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ── StatCard ── */
+.stat-card {
+  flex: 1;
+  min-width: 130px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-sm) var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: var(--accent-vermillion);
+  opacity: 0.5;
+  border-radius: 2px;
+}
+.stat-card:nth-child(2)::after { background: var(--accent-indigo); }
+.stat-card:nth-child(3)::after { background: var(--accent-celadon); }
+.stat-card:nth-child(4)::after { background: var(--accent-gold); }
+
+.stat-card__num {
+  font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive;
+  font-size: 2em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.stat-card__label {
+  font-size: 0.8em;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Content layout ── */
+.content-area {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+@media (max-width: 750px) {
+  .content-area { flex-direction: column; }
+}
+
+/* ── AddPanel ── */
+.add-panel {
+  flex: 0 0 320px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+  padding: 24px 20px 20px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 20px;
+}
+@media (max-width: 750px) {
+  .add-panel { flex: 1 1 auto; position: static; }
+}
+.add-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-vermillion), var(--accent-gold), var(--accent-vermillion));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  opacity: 0.7;
+}
+
+.panel-title {
+  font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive;
+  font-size: 1.25em;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 2px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.95em;
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  resize: vertical;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-dim);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(196,164,90,0.12);
+}
+.form-group textarea { min-height: 60px; }
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%238a7560'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* ── ColorPicker ── */
+.color-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.color-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+  font-family: inherit;
+}
+.color-dot:hover { background: rgba(255,255,255,0.03); }
+.color-dot.active { background: rgba(196,164,90,0.08); }
+.color-dot__inner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.color-dot.active .color-dot__inner {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dot-color) 40%, transparent);
+}
+.color-dot__label {
+  font-size: 0.7em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.color-dot.active .color-dot__label {
+  color: var(--text-primary);
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 10px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive;
+  font-size: 1em;
+  letter-spacing: 2px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+.btn:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--accent-vermillion);
+  color: #f0e0d0;
+  border: 1px solid var(--accent-vermillion);
+  box-shadow: 0 2px 12px rgba(194,58,43,0.3);
+  width: 100%;
+  font-size: 1.05em;
+}
+.btn-primary:hover {
+  background: #d44a3b;
+  box-shadow: 0 4px 20px rgba(194,58,43,0.45);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+/* ── TaskPanel ── */
+.task-panel {
+  flex: 1;
+  min-width: 0;
+}
+.task-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── FilterTabs ── */
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.filter-tab {
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  cursor: pointer;
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  font-family: 'Noto Serif SC', serif;
+  white-space: nowrap;
+}
+.filter-tab:hover { border-color: var(--accent-gold); }
+.filter-tab.active {
+  background: var(--accent-vermillion);
+  color: #f0e0d0;
+  border-color: var(--accent-vermillion);
+}
+
+/* ── Task List ── */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── TaskCard ── */
+.task-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-md) var(--radius-sm) var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.3s;
+  animation: fadeInUp 0.35s ease-out;
+}
+.task-card:hover {
+  box-shadow: var(--shadow-gold);
+  border-color: var(--accent-gold);
+}
+.task-card.done {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.task-card.done .task-card__title {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent-vermillion);
+}
+
+.task-card__stripe {
+  width: 4px;
+  min-height: 45px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.task-card__body { flex: 1; min-width: 0; }
+.task-card__title {
+  font-size: 1em;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.5;
+}
+.task-card__note {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-family: 'Ma Shan Zheng', cursive;
+}
+
+.task-card__meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.task-card__tag {
+  font-size: 0.7em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}
+.tag-priority-high {
+  background: rgba(194,58,43,0.15);
+  color: #d46a5b;
+  border-color: rgba(194,58,43,0.3);
+}
+.tag-priority-medium {
+  background: rgba(196,164,90,0.12);
+  color: #c4a45a;
+  border-color: rgba(196,164,90,0.25);
+}
+.tag-priority-low {
+  background: rgba(90,138,122,0.12);
+  color: #7aaa98;
+  border-color: rgba(90,138,122,0.25);
+}
+.tag-date {
+  background: rgba(74,106,138,0.12);
+  color: #7a9aba;
+  border-color: rgba(74,106,138,0.25);
+}
+.tag-seal-done {
+  font-family: 'Ma Shan Zheng', cursive;
+  color: var(--accent-vermillion);
+  border: 2px solid var(--accent-vermillion);
+  border-radius: 3px;
+  padding: 2px 8px;
+  transform: rotate(-5deg);
+  font-size: 0.75em;
+  letter-spacing: 2px;
+}
+
+/* ── Task Actions ── */
+.task-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.task-card__actions button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-card__actions button:hover { transform: scale(1.15); }
+.btn-star { border: none !important; background: transparent !important; font-size: 16px !important; }
+.btn-star:hover { color: var(--accent-gold) !important; transform: scale(1.2) !important; }
+.btn-star--active { color: var(--accent-gold) !important; }
+.btn-check:hover { background: rgba(90,138,122,0.2) !important; border-color: var(--accent-celadon) !important; color: var(--accent-celadon) !important; }
+.btn-del:hover { background: rgba(194,58,43,0.2) !important; border-color: var(--accent-vermillion) !important; color: var(--accent-vermillion) !important; }
+
+/* ── EmptyState ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+.empty-state__icon {
+  font-size: 3.5em;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+.empty-state__text {
+  font-family: 'Ma Shan Zheng', 'Long Cang', cursive;
+  font-size: 1.3em;
+  color: var(--text-dim);
+}
+
+/* ── Floating decorations ── */
+.ink-stripe {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.4;
+}
+.ink-stripe--top {
+  top: -3px;
+  left: 10%;
+  width: 160px;
+  height: 28px;
+  background: linear-gradient(90deg,
+    transparent, var(--accent-vermillion), transparent
+  );
+  opacity: 0.3;
+  transform: rotate(-1deg);
+  border-radius: 1px;
+}
+.ink-stripe--side {
+  top: 35%;
+  right: -2px;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent, var(--accent-gold), var(--accent-gold), transparent
+  );
+  transform: rotate(90deg);
+  opacity: 0.25;
+}
+
+.cloud-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  font-size: 3em;
+}
+
+/* ── Clear button wrapper ── */
+.clear-done-wrap {
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ── SmartBreakdown ── */
+.smart-breakdown {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.smart-breakdown__divider {
+  text-align: center;
+  margin-bottom: 14px;
+  position: relative;
+}
+.smart-breakdown__divider::before,
+.smart-breakdown__divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.smart-breakdown__divider::before { left: 0; }
+.smart-breakdown__divider::after { right: 0; }
+.smart-breakdown__divider-text {
+  font-family: 'ZCOOL QingKe HuangYou', 'Ma Shan Zheng', cursive;
+  font-size: 0.95em;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  padding: 0 12px;
+}
+
+.smart-breakdown__btn:hover {
+  opacity: 0.9 !important;
+}
+
+.smart-breakdown__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 0;
+  color: var(--text-secondary);
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.05em;
+}
+
+.smart-breakdown__ink-drop {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  animation: inkPulse 1.5s ease-in-out infinite;
+}
+@keyframes inkPulse {
+  0%, 100% { transform: scale(0.6); opacity: 0.3; }
+  50%      { transform: scale(1.4); opacity: 1; }
+}
+
+.smart-breakdown__error {
+  padding: 12px;
+  border: 1px solid rgba(194,58,43,0.3);
+  border-radius: var(--radius-sm);
+  background: rgba(194,58,43,0.08);
+  color: var(--accent-vermillion);
+  font-size: 0.85em;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.smart-breakdown__result {
+  animation: fadeIn 0.3s ease-out;
+}
+.smart-breakdown__result-header {
+  font-size: 0.9em;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.smart-breakdown__subtask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.smart-breakdown__subtask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9em;
+  flex-wrap: wrap;
+}
+.smart-breakdown__subtask:hover {
+  border-color: var(--accent-gold);
+}
+.smart-breakdown__subtask.checked {
+  border-color: rgba(90,138,122,0.5);
+  background: rgba(90,138,122,0.06);
+}
+.smart-breakdown__subtask input[type="checkbox"] {
+  accent-color: var(--accent-celadon);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.smart-breakdown__subtask-priority {
+  font-size: 0.7em !important;
+  padding: 1px 6px !important;
+  border-radius: 8px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.smart-breakdown__subtask-title {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.smart-breakdown__subtask-note {
+  font-size: 0.8em;
+  color: var(--text-dim);
+  width: 100%;
+  padding-left: 24px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  body { padding: 12px 8px; }
+  .header-title { font-size: 1.6em; letter-spacing: 3px; }
+  .header-card { padding: 20px 16px 14px; }
+  .task-card { padding: 10px 12px; gap: 8px; }
+  .add-panel { padding: 20px 14px 16px; }
+  .header-mood-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

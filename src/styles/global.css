@@ -1,0 +1,119 @@
+/* ══════════════════════════════════════
+   墨韵古风 · 全局样式
+   ══════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── 底色 ── */
+  --bg-deep: #0d0d0d;
+  --bg-card: #1a1410;
+  --bg-card-alt: #141210;
+  --bg-input: #1e1814;
+
+  /* ── 边框 ── */
+  --border: #3a2a18;
+  --border-light: #2a2018;
+
+  /* ── 文字 ── */
+  --text-primary: #d4c5a9;
+  --text-secondary: #8a7560;
+  --text-dim: #5a4a3a;
+
+  /* ── 点缀色 ── */
+  --accent-vermillion: #c23a2b;
+  --accent-gold: #c4a45a;
+  --accent-celadon: #5a8a7a;
+  --accent-indigo: #4a6a8a;
+
+  /* ── 阴影 ── */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-gold: 0 2px 12px rgba(196,164,90,0.15);
+
+  /* ── 圆角 ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Serif SC', 'Ma Shan Zheng', serif;
+  background-color: var(--bg-deep);
+  background-image:
+    /* 云纹暗底 - 使用径向渐变模拟 */
+    radial-gradient(ellipse at 15% 10%, rgba(196,164,90,0.04) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(196,164,90,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 70%, rgba(196,164,90,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 25% 85%, rgba(194,58,43,0.03) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 60%, rgba(90,138,122,0.03) 0%, transparent 50%),
+    /* 细密纵线 - 仿竹简 */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(196,164,90,0.03) 39px,
+      rgba(196,164,90,0.03) 40px
+    );
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 滚动条 ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* ── 选中 ── */
+::selection {
+  background: rgba(194,58,43,0.35);
+  color: var(--text-primary);
+}
+
+/* ── 通用动画 ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(3deg); }
+}
+
+@keyframes goldFall {
+  0%   { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 1; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(105vh) rotate(720deg) scale(0.3); opacity: 0; }
+}
+
+@keyframes inkSpread {
+  0%   { clip-path: circle(0% at 50% 50%); opacity: 0; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+}

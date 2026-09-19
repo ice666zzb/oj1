@@ -1,4 +1,4 @@
-import type { CategoryColor, CategoryConfig, Mood } from '../types';
+import type { CategoryColor, CategoryConfig, Mood, Priority } from '../types';
 
 /** 古风六色分类配置 */
 export const CATEGORY_CONFIG: Record<CategoryColor, CategoryConfig> = {
@@ -20,8 +20,15 @@ export const COLOR_OPTIONS: { key: CategoryColor; label: string; hex: string }[]
   { key: 'sienna',     label: '赭石', hex: '#a0523c' },
 ];
 
-/** 意境心情列表 */
-export const MOODS: Mood[] = ['晴', '雨', '风', '雪', '雾', '雷'];
+/** 意境心情列表（渲染顺序与文案的唯一数据源） */
+export const MOOD_OPTIONS: { key: Mood; desc: string }[] = [
+  { key: '晴', desc: '心朗如晴' },
+  { key: '雨', desc: '静听风雨' },
+  { key: '风', desc: '清风徐来' },
+  { key: '雪', desc: '白雪皑皑' },
+  { key: '雾', desc: '雾里看花' },
+  { key: '雷', desc: '雷霆万钧' },
+];
 
 /** 古诗词名言库 */
 export const QUOTES: string[] = [
@@ -40,7 +47,7 @@ export const QUOTES: string[] = [
 ];
 
 /** 优先级标签 */
-export const PRIORITY_LABELS: Record<string, string> = {
+export const PRIORITY_LABELS: Record<Priority, string> = {
   high: '紧急',
   medium: '日常',
   low: '闲暇',

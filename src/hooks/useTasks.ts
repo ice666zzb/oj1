@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import type { Task, TaskFormData, TaskStats, SubtaskItem } from '../types';
 import { STORAGE_KEY } from '../constants';
+import { getDateStr } from '../utils/dateUtils';
 
 function loadTasks(): Task[] {
   try {
@@ -123,10 +124,4 @@ export function useTasks() {
     addDemoTasks,
     batchAddTasks,
   } as const;
-}
-
-function getDateStr(offsetDays: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().split('T')[0];
 }

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import ReactDOM from 'react-dom';
+import { createPortal } from 'react-dom';
 import type { ConfettiPiece } from '../types';
 import './ConfettiContainer.css';
 
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function ConfettiContainer({ pieces, onRemove }: Props) {
-  return ReactDOM.createPortal(
+  return createPortal(
     <div className="confetti-overlay" aria-hidden="true">
       {pieces.map(p => (
         <ConfettiPieceEl key={p.id} piece={p} onRemove={onRemove} />
